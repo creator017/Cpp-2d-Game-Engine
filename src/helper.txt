@@ -1,0 +1,38 @@
+#include<iostream>
+#include<string>
+#include<cctype>
+
+int CountWordsInString(const char*sentence);
+int main()
+{
+	std::string str;
+	std::cout<<"Enter a string"<<std::endl;
+
+	
+	std::getline(std::cin,str);
+	
+	int wcount=CountWordsInString(str.c_str());
+	std::cout<<"this is wordcount"<<wcount;
+	return 0;
+	
+}
+int CountWordsInString(const char*sentence)
+{
+	if(!*sentence) exit(1);
+	int count=0;
+	bool inSpace=true;
+	while(*sentence)
+	{
+		if(std::isspace(*sentence))
+		{
+			
+			inSpace=true;
+		}else if(inSpace)
+		{
+			count++;
+			inSpace=false;
+		}
+		sentence++;
+	}
+	return count;
+}
