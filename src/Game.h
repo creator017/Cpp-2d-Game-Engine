@@ -12,10 +12,10 @@ class Game
         Game();
         void Initialize();
         void Run();
-        void Destroy();
         void ProcessInput();
         void Update();
         void Render();
+        void Destroy();
         
         ~Game();
 
