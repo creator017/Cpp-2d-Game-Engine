@@ -6,3 +6,8 @@ run:
 
 clean:
 	rm gameengine;
+
+test:
+	make ;
+	make run;
+	make clean;

@@ -1,33 +1,126 @@
 #include"Game.h"
+
+#include<SDL2/SDL.h>
+#include<SDL2/SDL_image.h>
 #include<iostream>
+
 Game::Game()
 {
     //TODO...
+    isRunning = false;
     std::cout<<"Game constructed"<<std::endl;
 }
 Game::~Game()
 {
-
+    std::cout<<"Game Destructor called"<<std::endl;
 }
 void Game::Initialize()
 {
+    if(SDL_Init(SDL_INIT_EVERYTHING)!=0)
+    {
+        std::cerr<<"Error Initializing SDL"<<std::endl;
+        return ;
+    } 
+    //TODO.. Create a window 
 
-}
-void Game::Run()
-{
+    //SDL_DisplayMode displayMode;
+    //SDL_GetCurrentDisplayMode(0,&displayMode);
 
+
+    windowWidth= 800; //displayMode.w;
+    windowHeight=600; //displayMode.h;
+    window=SDL_CreateWindow(
+        NULL,
+        SDL_WINDOWPOS_CENTERED,
+        SDL_WINDOWPOS_CENTERED,
+        windowWidth,
+        windowHeight,
+        SDL_WINDOW_BORDERLESS
+    );
+    if(!window)// validate if window created
+    {
+        std::cerr<<"Error Creating a Window"<<std::endl;
+        return ;
+    }
+    renderer=SDL_CreateRenderer(window,-1,0);
+    if(!renderer)
+    {
+        std::cerr<<"Error Creating Renderer"<<std::endl;
+        return ;
+    }
+    SDL_SetWindowFullscreen(window,SDL_WINDOW_FULLSCREEN);
+    isRunning=true;
 }
+
 
 void Game::ProcessInput()
 {
+    SDL_Event sdlEvent;  // this is PURE struct
+    while(SDL_PollEvent(&sdlEvent))// process all pending events
+    {
+        switch (sdlEvent.type)
+       {
+        case SDL_QUIT:
+            isRunning=false;
+            
+            break;
+        case SDL_KEYDOWN:
+            if(sdlEvent.key.keysym.sym==SDLK_ESCAPE)
+            {
+                isRunning=false;
+            }
+            break;
+        
+        default:
+            break;
+        }
+    }
 
+}
+void Game::Setup()
+{
+    
 }
 void Game::Update()
 {
+    //TODO: update game objects ...
 
 }
 void Game::Render()
 {
+    SDL_SetRenderDrawColor(renderer,21,21,21,255);
+    SDL_RenderClear(renderer);
+
+    // draw a Rectangle object //* primitive
+    // SDL_SetRenderDrawColor(renderer,255,255,255,255);
+    // SDL_Rect player = {10,10,20,20};//(x,y,w,h)
+    // SDL_RenderFillRect(renderer,&player);
+
+    //* Draw a PNG texture
+    //get a texture pointer to the png image
+    SDL_Surface *surface =IMG_Load("./assets/images/tank-panther-down.png");
+    SDL_Texture*texture=SDL_CreateTextureFromSurface(renderer,surface);
+    SDL_FreeSurface(surface);
+
+    //where to place the image in the renderer
+    SDL_Rect destRect ={10,10,32,32};
+    //draw the texture to the renderer
+    SDL_RenderCopy(renderer,texture,NULL,&destRect);
+    SDL_DestroyTexture(texture);
+    
+
+
+    SDL_RenderPresent(renderer);
+
+}
+void Game::Run()
+{
+    Setup();
+    while(isRunning){
+    ProcessInput();
+    Update();
+    Render();
+    }
 
 }
 void Game::Destroy()
