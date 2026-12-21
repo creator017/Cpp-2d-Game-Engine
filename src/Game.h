@@ -3,7 +3,7 @@
 
 #include<SDL2/SDL.h>
 
-const int FPS =30;
+const int FPS =60;
 const int MILLISECONDS_PER_FRAME = 1000/FPS;
 
 class Game
@@ -11,6 +11,7 @@ class Game
 
     private:
     //
+    int millisecsPreviousFrame=0;
     bool isRunning;
     SDL_Window* window;
     SDL_Renderer*renderer;

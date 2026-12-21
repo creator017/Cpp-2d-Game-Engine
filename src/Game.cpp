@@ -89,6 +89,16 @@ void Game::Setup()
 void Game::Update()
 {
     //TODO: update game objects ...
+
+    //*we waste time in while loop 
+    //* SDL_TICKS_PASSED(A,B) // checks if A passed B 
+    //* ex. A=5002 B= 5000+16 
+    while(!SDL_TICKS_PASSED(SDL_GetTicks(),millisecsPreviousFrame+MILLISECONDS_PER_FRAME));
+
+    //*GET the milliseconds of the current frame
+    millisecsPreviousFrame=SDL_GetTicks();
+
+    //Update the player Position in 2d 
     playerPosition.x += playerVelocity.x;
     playerPosition.y += playerVelocity.y;
 }
@@ -135,5 +145,13 @@ void Game::Run()
 }
 void Game::Destroy()
 {
-
+    if(renderer){
+    SDL_DestroyRenderer(renderer);
+    renderer=nullptr;
+    }
+    if(window){
+    SDL_DestroyWindow(window);
+    window=nullptr;
+    }
+    SDL_Quit();
 }
