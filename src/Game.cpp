@@ -83,7 +83,7 @@ glm::vec2 playerVelocity;
 void Game::Setup()
 {
     playerPosition = glm::vec2{10.0,20.0};
-    playerVelocity = glm::vec2{0.5,0};  // x =1 and y = 0 
+    playerVelocity = glm::vec2{30.0,0};// pixel change per seconds 
     
 }
 void Game::Update()
@@ -105,12 +105,15 @@ void Game::Update()
     {
         SDL_Delay(timeToWait);
     }
+
+//*     DELTA TIME  (ms-ms)/1000.0 -> seconds 
+    double deltaTime=(SDL_GetTicks()-millisecsPreviousFrame)/1000.0f;
     //*GET the milliseconds of the current frame
     millisecsPreviousFrame=SDL_GetTicks();
 
-    //Update the player Position in 2d 
-    playerPosition.x += playerVelocity.x;
-    playerPosition.y += playerVelocity.y;
+    //Update the player Position in 2d  //multiply this with deltaTime
+    playerPosition.x += playerVelocity.x * deltaTime;
+    playerPosition.y += playerVelocity.y * deltaTime;
 }
 void Game::Render()
 {
@@ -124,7 +127,7 @@ void Game::Render()
 
     //* Draw a PNG texture
     //get a texture pointer to the png image
-    SDL_Surface *surface =IMG_Load("./assets/images/tank-panther-down.png");
+    SDL_Surface *surface =IMG_Load("./assets/images/tank-panther-right.png");
     SDL_Texture*texture=SDL_CreateTextureFromSurface(renderer,surface);
     SDL_FreeSurface(surface);
 
