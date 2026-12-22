@@ -93,8 +93,18 @@ void Game::Update()
     //*we waste time in while loop 
     //* SDL_TICKS_PASSED(A,B) // checks if A passed B 
     //* ex. A=5002 B= 5000+16 
-    while(!SDL_TICKS_PASSED(SDL_GetTicks(),millisecsPreviousFrame+MILLISECONDS_PER_FRAME));
+//? while(!SDL_TICKS_PASSED(SDL_GetTicks(),millisecsPreviousFrame+MILLISECONDS_PER_FRAME));
 
+//*used SDL_DELAY instead to reduce cpu usage
+    //time to wait calculated by(MsPerFrame-(currenttime-previouostime))
+    // 16 - 5002-5000
+    int timeToWait = MILLISECONDS_PER_FRAME-(SDL_GetTicks()-millisecsPreviousFrame);
+    
+    //validate the time to wait
+    if(timeToWait>0 && timeToWait <= MILLISECONDS_PER_FRAME)
+    {
+        SDL_Delay(timeToWait);
+    }
     //*GET the milliseconds of the current frame
     millisecsPreviousFrame=SDL_GetTicks();
 
