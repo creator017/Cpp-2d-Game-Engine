@@ -1,5 +1,5 @@
 #include"Game.h"
-
+#include"Logger.h"
 #include<SDL2/SDL.h>
 #include<SDL2/SDL_image.h>
 #include<glm/glm.hpp>
@@ -9,17 +9,17 @@ Game::Game()
 {
     //TODO...
     isRunning = false;
-    std::cout<<"Game constructed"<<std::endl;
+    Logger::Log("Game constructed");
 }
 Game::~Game()
 {
-    std::cout<<"Game Destructor called"<<std::endl;
+    Logger::Log("Game Destructor called");
 }
 void Game::Initialize()
 {
     if(SDL_Init(SDL_INIT_EVERYTHING)!=0)
     {
-        std::cerr<<"Error Initializing SDL"<<std::endl;
+        Logger::Err("Error Initializing SDL");
         return ;
     } 
     //TODO.. Create a window 
@@ -40,13 +40,13 @@ void Game::Initialize()
     );
     if(!window)// validate if window created
     {
-        std::cerr<<"Error Creating a Window"<<std::endl;
+        Logger::Err("Error Creating a Window");
         return ;
     }
     renderer=SDL_CreateRenderer(window,-1,0);
     if(!renderer)
     {
-        std::cerr<<"Error Creating Renderer"<<std::endl;
+        Logger::Err("Error Creating Renderer");
         return ;
     }
     SDL_SetWindowFullscreen(window,SDL_WINDOW_FULLSCREEN);
